@@ -1,0 +1,1 @@
+l'impression en pdf n'est toujours pas optimal, on dirait qu'il y a du texte en plus, en double et aussi les images et pdf ne doivent pas apparitre sur la page d'impression, optimise bien l'impression stp, utilise des icones blanches pour les boutons des actions, 
