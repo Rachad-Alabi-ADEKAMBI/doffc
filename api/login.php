@@ -24,6 +24,6 @@ $token = bin2hex(random_bytes(32));
 $pdo->prepare("UPDATE users SET api_token = ? WHERE id = ?")->execute([$token, $user['id']]);
 
 echo json_encode([
-    "message" => "Login successful",
+    "message" => "Coonexion réussie ! Vous serez rediirigé vers votre tableau de bord",
     "token" => $token
 ]);

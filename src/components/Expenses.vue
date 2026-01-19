@@ -809,15 +809,19 @@ export default {
           formData.append("id", this.editingExpense.id);
         }
 
+        const url = "expenses.php";
+
         // LOG de la requête
+        console.log("URL de la requête:", url);
         console.log("Requête envoyée:", Array.from(formData.entries()));
 
         // Envoi
-        const response = await axios.post("expenses.php", formData, {
+        const response = await axios.post(url, formData, {
           headers: { "Content-Type": "multipart/form-data" },
         });
 
         // LOG de la réponse
+        console.log("URL utilisée par Axios:", response.config.url);
         console.log("Réponse du backend:", response.data);
 
         if (response.data.success) {
@@ -828,7 +832,6 @@ export default {
           await this.loadExpenses();
           this.closeForm();
 
-          // Clear message après 3s
           setTimeout(() => (this.message = ""), 3000);
         } else {
           this.message =
@@ -836,6 +839,7 @@ export default {
         }
       } catch (error) {
         console.error("Erreur Axios:", error);
+        console.log("URL en erreur:", error.config?.url);
         this.message =
           error.response?.data?.error || "Erreur lors de l'enregistrement";
       } finally {
